@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 216 45% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 45% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 45% 16%;
+
+    --primary: 216 45% 16%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 216 45% 16%;
+
+    --muted: 220 20% 96%;
+    --muted-foreground: 216 10% 50%;
+
+    --accent: 40 50% 57%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 40 50% 57%;
+
+    --radius: 0.5rem;
+
+    --gold: 40 50% 57%;
+    --gold-foreground: 0 0% 100%;
+    --navy: 216 45% 16%;
+    --navy-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.3;
+    --hero-overlay: 0 0% 100% / 0.15;
+  }
+
+  .dark {
+    --background: 216 45% 16%;
+    --foreground: 0 0% 96%;
+
+    --card: 216 40% 20%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 216 40% 20%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 40 50% 57%;
+    --primary-foreground: 216 45% 10%;
+
+    --secondary: 216 35% 22%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 216 35% 22%;
+    --muted-foreground: 216 15% 65%;
+
+    --accent: 40 50% 57%;
+    --accent-foreground: 216 45% 10%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 96%;
+
+    --border: 216 30% 25%;
+    --input: 216 30% 25%;
+    --ring: 40 50% 57%;
+
+    --gold: 40 50% 57%;
+    --gold-foreground: 216 45% 10%;
+    --navy: 216 45% 16%;
+    --navy-foreground: 0 0% 96%;
+
+    --glass-bg: 216 45% 16% / 0.7;
+    --glass-border: 40 50% 57% / 0.2;
+    --hero-overlay: 216 45% 8% / 0.6;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  /* Specific glass effect for room cards */
+  .room-card.glass-card {
+    background: linear-gradient(
+      145deg,
+      hsla(var(--card), 0.25) 0%,
+      hsla(var(--card), 0.15) 50%,
+      hsla(var(--card), 0.05) 100%
+    );
+    
+    backdrop-filter: blur(32px) saturate(200%) brightness(1.1);
+    -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(1.1);
+    
+    border: 1px solid hsla(var(--border), 0.3);
+    outline: 1px solid hsla(0, 0%, 100%, 0.1);
+    
+    box-shadow: 
+      0 8px 32px hsla(216, 45%, 16%, 0.25),
+      0 4px 16px hsla(216, 45%, 16%, 0.15),
+      inset 0 1px 0 hsla(0, 0%, 100%, 0.15),
+      inset 0 -1px 0 hsla(0, 0%, 0%, 0.1),
+      inset 0 0 20px hsla(0, 0%, 100%, 0.05);
+    
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+  }
+  
+  .room-card.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+      hsla(var(--accent), 0.1), 
+      hsla(0, 0%, 100%, 0.05), 
+      hsla(var(--accent), 0.1)
+    );
+    border-radius: calc(0.5rem + 2px);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    backdrop-filter: blur(8px);
+  }
+  
+  .room-card.glass-card:hover {
+    background: linear-gradient(
+      145deg,
+      hsla(var(--card), 0.35) 0%,
+      hsla(var(--card), 0.25) 50%,
+      hsla(var(--card), 0.15) 100%
+    );
+    
+    box-shadow: 
+      0 16px 48px hsla(216, 45%, 16%, 0.35),
+      0 8px 24px hsla(216, 45%, 16%, 0.25),
+      inset 0 1px 0 hsla(0, 0%, 100%, 0.25),
+      inset 0 -1px 0 hsla(0, 0%, 0%, 0.15),
+      inset 0 0 30px hsla(0, 0%, 100%, 0.1);
+    
+    transform: translateY(-4px) scale(1.02);
+  }
+  
+  .room-card.glass-card:hover::before {
+    opacity: 1;
+  }
+  
+  /* General glass-card (for other components like chatbot) */
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 0 8px 32px hsl(216 45% 16% / 0.08);
+  }
+
+  /* Performance optimizations */
+  * {
+    will-change: auto;
+  }
+  
+  /* Only animate on hover for better performance */
+  .group:hover .transition-transform {
+    will-change: transform;
+  }
+  
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .btn-primary-hotel {
+    @apply bg-primary text-primary-foreground px-8 py-3 font-display text-sm tracking-widest uppercase transition-all duration-300;
+  }
+  .btn-primary-hotel:hover {
+    @apply opacity-90 shadow-lg;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-hotel {
+    @apply border border-foreground text-foreground px-8 py-3 font-display text-sm tracking-widest uppercase bg-transparent transition-all duration-300;
+  }
+  .btn-outline-hotel:hover {
+    @apply bg-foreground text-background;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl tracking-wide;
+  }
+
+  .gold-divider {
+    @apply w-16 h-px bg-accent mx-auto;
+  }
+  
+  /* Hide scrollbar for carousel */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
